@@ -11,11 +11,11 @@
   h1 { font-weight: 400; font-size: clamp(2.2rem, 7vw, 6rem); letter-spacing: -.03em; line-height: 1; margin: 1.4rem 0 0; }
   nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 5vw, 96px); align-self: end; margin-top: clamp(2rem, 5vh, 4rem); }
   a { display: block; color: inherit; text-decoration: none; }
-  a img { display: block; height: min(34vh, 24vw); width: auto; margin-bottom: 1.2rem; }
+  .vis { display: flex; align-items: flex-end; gap: clamp(16px, 2.4vw, 40px); margin-bottom: 1.4rem; } .vis img { display: block; height: min(38vh, 20vw); width: auto; }
   a b { display: block; padding-top: 1.1rem; border-top: 1px solid #2c2d31; font-weight: 400; font-size: clamp(1.3rem, 2.2vw, 2rem); }
   a span { display: block; margin-top: .35rem; color: #a8a9b6; font-size: clamp(.95rem, 1.2vw, 1.15rem); }
   a:hover b, a:focus-visible b { color: #ff0009; } a:focus-visible { outline: 2px solid #ff0009; outline-offset: 8px; }
-  @media (max-width: 699px) { nav { grid-template-columns: 1fr; row-gap: 2.4rem; } a img { height: auto; width: min(78%, 300px); } }
+  @media (max-width: 699px) { nav { grid-template-columns: 1fr; row-gap: 2.4rem; } .vis img { height: 42vw; width: auto; } }
 </style>
 </head>
 <body>
@@ -24,8 +24,8 @@
 <h1>Icon and pictogram system</h1>
 </header>
 <nav>
-<a href="a/"><img src="a/precision.png" alt="Type A precision drawing of the My HR icon: a 112 tile with its symbol cut at 17.4 degrees"><b>Type A</b><span>From the signature angle. One cut at 17.4°</span></a>
-<a href="b/"><img src="b/precision.png" alt="Type B precision drawing of the My HR icon: a dark 112 tile with a cut corner, a rounded corner and a red part"><b>Type B</b><span>From the edges. Sharp lines and rounds</span></a>
+<a href="a/"><span class="vis"><img src="a/concept-symbol.png" alt="The group symbol with a line along its lean, marked 17.4 degrees"></span><b>Type A</b><span>From the signature angle. One cut at 17.4°</span></a>
+<a href="b/"><span class="vis"><img src="b/concept-segway.png" alt="Front of a Segway e-moped with lines measuring the angles of its edges"><img src="b/concept-ninebot.png" alt="Front of a Ninebot e-moped with circles fitted to its rounds"></span><b>Type B</b><span>From the edges. Sharp lines and rounds</span></a>
 </nav>
 </body>
 </html>
