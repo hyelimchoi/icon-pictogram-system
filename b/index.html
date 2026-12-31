@@ -636,6 +636,11 @@ canvas.rays { position: absolute; inset: 0; width: 100%; height: 100%; display: 
 .js .trace-ink { fill-opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.44s cubic-bezier(.3, 0, .2, 1) 0.15s, fill-opacity 0.3s ease 1.32s; } .js .in .trace-ink { fill-opacity: 1; stroke-dashoffset: 0; }
 .pr-l { fill: none; stroke: #FF0009; stroke-width: 1.7; } .js .pr-l { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.54s ease var(--d, 0s); } .js .in .pr-l { stroke-dashoffset: 0; }
 .pr-t { fill: #FF0009; font: 500 22px Geist, sans-serif; } .js .pr-t { opacity: 0; transition: opacity 0.24s ease var(--d, 0s); } .js .in .pr-t { opacity: 1; }
+.gal { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 20px); width: min(100%, calc(58vh * 2.72)); }
+.gal li { margin: 0; } .gal img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; } .gal span { display: block; margin-top: .5em; font-size: clamp(.78rem, .95vw, 1rem); color: #6b6b70; }
+@media (max-width: 699px) { .gal { grid-template-columns: 1fr; width: 100%; } }
+html.paged .gal { width: min(100%, calc((100vh - 530px) * 2.66)); }
+html.paged .gal { width: min(100%, calc((59vh - 150px) * 2.66)); }
 </style>
 </head>
 <body class="tb" data-tone="dark">
