@@ -5,87 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Icon and pictogram system</title>
 <style>
-  html, body { height: 100%; margin: 0; }
-  body { background: #0b0b0c; color: #ffffff; font-family: Geist, "Helvetica Neue", Arial, sans-serif; display: grid; align-content: end; padding: clamp(24px, 4vw, 64px); box-sizing: border-box; }
-  h1 { font-weight: 400; font-size: clamp(2.2rem, 7vw, 6rem); letter-spacing: -.03em; line-height: 1; margin: 0 0 1.2em; }
-  p { margin: 0 0 2rem; color: #a8a9b6; font-size: clamp(1rem, 1.3vw, 1.3rem); }
-  nav { display: grid; gap: 0; max-width: 60rem; border-top: 1px solid #2c2d31; }
-  a { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; align-items: center; column-gap: 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid #2c2d31; color: inherit; text-decoration: none; font-size: clamp(1.1rem, 1.8vw, 1.7rem); }
-  a span { color: #a8a9b6; font-size: .7em; }
-  .wf { display: flex; align-items: center; gap: clamp(6px, .7vw, 10px); } .wf svg { display: block; width: clamp(26px, 2.5vw, 36px); height: auto; opacity: .9; } .wf i { width: clamp(6px, 1vw, 16px); }
-  a:hover, a:focus-visible { color: #ff0009; outline: none; }
-  @media (max-width: 699px) { a { grid-template-columns: minmax(0, 1fr); row-gap: .3rem; } a span { grid-column: 1; grid-row: 2; } a .wf { grid-column: 1 / -1; grid-row: 3; margin-top: .7rem; } }
-  a b { font-weight: 400; }
+  html, body { min-height: 100%; margin: 0; }
+  body { background: #0b0b0c; color: #ffffff; font-family: Geist, "Helvetica Neue", Arial, sans-serif; display: grid; grid-template-rows: auto 1fr; min-height: 100vh; padding: clamp(24px, 4vw, 64px); box-sizing: border-box; }
+  p { margin: 0; color: #a8a9b6; font-size: clamp(1rem, 1.3vw, 1.3rem); }
+  h1 { font-weight: 400; font-size: clamp(2.2rem, 7vw, 6rem); letter-spacing: -.03em; line-height: 1; margin: 1.4rem 0 0; }
+  nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 5vw, 96px); align-self: end; margin-top: clamp(2rem, 5vh, 4rem); }
+  a { display: block; color: inherit; text-decoration: none; }
+  a img { display: block; height: min(34vh, 24vw); width: auto; margin-bottom: 1.2rem; }
+  a b { display: block; padding-top: 1.1rem; border-top: 1px solid #2c2d31; font-weight: 400; font-size: clamp(1.3rem, 2.2vw, 2rem); }
+  a span { display: block; margin-top: .35rem; color: #a8a9b6; font-size: clamp(.95rem, 1.2vw, 1.15rem); }
+  a:hover b, a:focus-visible b { color: #ff0009; } a:focus-visible { outline: 2px solid #ff0009; outline-offset: 8px; }
+  @media (max-width: 699px) { nav { grid-template-columns: 1fr; row-gap: 2.4rem; } a img { height: auto; width: min(78%, 300px); } }
 </style>
 </head>
 <body>
-<main>
+<header>
 <p>Review 1: Feishu app icons and office pictograms</p>
 <h1>Icon and pictogram system</h1>
+</header>
 <nav>
-<a href="a/"><b>Type A</b><span>From the signature angle. One cut at 17.4°</span><span class="wf" role="img" aria-label="Type A: three app icons and three pictograms, drawn in outline"><svg viewBox="-3.9200000000000004 -3.9200000000000004 119.84 119.84" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4.16" stroke-linejoin="round" stroke-linecap="butt">
-<rect width="112" height="112" rx="26"/>
-<path d="M34 56.9204C34 54.9607 34.7726 53.0812 36.1478 51.6955C37.5231 50.3097 39.3883 49.5312 41.3331 49.5312H59.7755C60.4493 49.5312 60.9302 50.184 60.7307 50.8275L50.3512 84.2954C50.2214 84.7139 49.8343 84.9992 49.3961 84.9992H35C34.4477 84.9992 34 84.5515 34 83.9992V56.9204Z" fill-rule="evenodd" clip-rule="evenodd"/>
-<path d="M65.6096 50.235C65.7394 49.8165 66.1265 49.5312 66.5647 49.5312H70.6677C72.6126 49.5313 74.4778 50.3097 75.853 51.6955C77.2283 53.0812 78.0009 54.9607 78.0009 56.9204V83.9992C78.0009 84.5515 77.5532 84.9992 77.0009 84.9992H56.1852C55.5115 84.9992 55.0306 84.3465 55.2301 83.703L65.6096 50.235Z" fill-rule="evenodd" clip-rule="evenodd"/>
-<path d="M46.0273 35.0493C46.0273 32.384 47.0781 29.828 48.9484 27.9434C50.8187 26.0588 53.3554 25 56.0004 25C58.6454 25 61.1821 26.0588 63.0525 27.9434C64.9228 29.828 65.9735 32.384 65.9735 35.0493C65.9735 37.7145 64.9228 40.2705 63.0525 42.1551C61.1821 44.0397 58.6454 45.0985 56.0004 45.0985C53.3554 45.0985 50.8187 44.0397 48.9484 42.1551C47.0781 40.2705 46.0273 37.7145 46.0273 35.0493Z"/>
-<defs>
-
-
-
-
-</defs>
-</svg><svg viewBox="-3.9200000000000004 -3.9200000000000004 119.84 119.84" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4.16" stroke-linejoin="round" stroke-linecap="butt">
-<rect width="112" height="112" rx="26"/>
-
-<path d="M30.0193 48.1358C30.0193 47.3713 30.8423 46.8896 31.5089 47.2638L51.3587 58.4085C51.7698 58.6393 51.9638 59.1259 51.8244 59.5762L45.8732 78.7937C45.6824 79.4096 44.9673 79.6867 44.4114 79.3601L30.5127 71.1946C30.207 71.015 30.0193 70.687 30.0193 70.3324V48.1358ZM55.5071 26.8798C55.8132 26.706 56.1882 26.706 56.4943 26.8798L79.7661 40.0881C80.4412 40.4713 80.4412 41.4442 79.7661 41.8274L56.4943 55.0357C56.1882 55.2095 55.8132 55.2095 55.5071 55.0357L32.2353 41.8274C31.5601 41.4442 31.5601 40.4713 32.2353 40.0881L55.5071 26.8798Z" fill-rule="evenodd" clip-rule="evenodd"/>
-<path d="M55.8805 61.1653C55.958 60.9217 56.1259 60.717 56.3497 60.5933L80.4985 47.2477C81.165 46.8794 81.9822 47.3614 81.9822 48.1229V70.4518C81.9822 70.8157 81.7845 71.151 81.4659 71.327L56.4749 85.1379C56.1791 85.3013 55.8209 85.3043 55.5224 85.146L50.038 82.2357C49.6111 82.0092 49.4073 81.5097 49.5538 81.0492L55.8805 61.1653Z" fill-rule="evenodd" clip-rule="evenodd"/>
-<use xlink:href="#stroke0_5_5949"/>
-
-<defs>
-
-
-
-
-
-<path id="stroke0_5_5949" d="M55.5072 26.8798C55.8133 26.706 56.1883 26.706 56.4944 26.8798L79.7662 40.0881C80.4414 40.4713 80.4414 41.4442 79.7662 41.8274L56.4944 55.0357C56.1883 55.2095 55.8133 55.2095 55.5072 55.0357L32.2354 41.8274C31.5602 41.4442 31.5602 40.4713 32.2354 40.0881L55.5072 26.8798Z"/>
-</defs>
-</svg><svg viewBox="-3.9200000000000004 -3.9200000000000004 119.84 119.84" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4.16" stroke-linejoin="round" stroke-linecap="butt">
-<g>
-<rect width="112" height="112" rx="26"/>
-
-<use xlink:href="#stroke0_5_5893"/>
-
-<use xlink:href="#stroke1_5_5893"/>
-
-
-<path d="M72 88C80.8366 88 88 80.8366 88 72C88 63.1634 80.8366 56 72 56C63.1634 56 56 63.1634 56 72C56 80.8366 63.1634 88 72 88Z"/>
-<path d="M70.4329 64C69.459 64.0017 68.4982 64.2245 67.623 64.6516C66.7478 65.0788 65.981 65.6991 65.3805 66.4659C64.78 67.2326 64.3615 68.1257 64.1565 69.0778C63.9515 70.0299 63.9655 71.0161 64.1972 71.962C64.429 72.9079 64.8726 73.7888 65.4945 74.5383C66.1164 75.2878 66.9004 75.8862 67.7874 76.2885C68.6743 76.6907 69.641 76.8863 70.6146 76.8605C71.5881 76.8346 72.5431 76.588 73.4074 76.1392L77.6682 80.4L80.4015 77.6667L76.1408 73.4059C76.6523 72.4252 76.9023 71.3291 76.8666 70.2236C76.8309 69.1181 76.5106 68.0405 75.9368 67.0949C75.363 66.1492 74.5549 65.3676 73.5908 64.8255C72.6267 64.2833 71.539 63.999 70.4329 64ZM70.4329 67.2157C71.2858 67.2157 72.1037 67.5545 72.7068 68.1575C73.3098 68.7606 73.6486 69.5785 73.6486 70.4314C73.6486 71.2842 73.3098 72.1022 72.7068 72.7052C72.1037 73.3083 71.2858 73.6471 70.4329 73.6471C69.5801 73.6471 68.7621 73.3083 68.1591 72.7052C67.556 72.1022 67.2172 71.2842 67.2172 70.4314C67.2172 69.5785 67.556 68.7606 68.1591 68.1575C68.7621 67.5545 69.5801 67.2157 70.4329 67.2157Z" fill-rule="evenodd" clip-rule="evenodd"/>
-</g>
-<defs>
-
-
-
-
-
-
-
-
-<path id="stroke0_5_5893" d="M36 27H64.5L75 37.5V38V39V76H36V27Z"/>
-<path id="stroke1_5_5893" d="M43 44.5H64L62.3846 49.1667H43V44.5ZM43 53.8333H56.7308L55.1154 58.5H43V53.8333Z" fill-rule="evenodd" clip-rule="evenodd"/>
-</defs>
-</svg><i></i><svg viewBox="-4.550000000000001 -4.550000000000001 139.1 139.1" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4.83" stroke-linejoin="round" stroke-linecap="butt"><path d="M85.65 36.69L69.81 87.22H61.15L50.29 121.875H43.5L56.44 80.58H65.22L78.2 39.14L75.39 36.11H52L58.36 74.23H51.57L44.35 29.47H78.43L85.65 36.69ZM72.9169 15.6098C72.9169 19.7434 69.5658 23.0945 65.4321 23.0945C61.2984 23.0945 57.9473 19.7434 57.9473 15.6098C57.9473 11.4761 61.2984 8.125 65.4321 8.125C69.5658 8.125 72.9169 11.4761 72.9169 15.6098Z" fill-rule="evenodd" clip-rule="evenodd"/></svg><svg viewBox="-4.550000000000001 -4.550000000000001 139.1 139.1" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4.83" stroke-linejoin="round" stroke-linecap="butt">
-<path d="M121.875 83.8904H106.251L116.37 116.047L109.79 116.87L99.6251 84.3704L103.456 83.8904H26.5438L30.3749 84.3704L20.21 116.87L13.63 116.047L23.7495 83.8904H8.125V77.2557H121.875V83.8904Z"/>
-<path d="M42.5888 46.2937V73.1258H35.9529V49.0417L33.833 46.9219H15.5055V73.1258H8.86953V40.2873H36.5823L42.5888 46.2937Z"/>
-<path d="M81.8596 46.2937V73.1258H75.2237V49.0417L73.1038 46.9219H54.7763V73.1258H48.1404V40.2873H75.8532L81.8596 46.2937Z"/>
-<path d="M121.13 46.2937V73.1258H114.495V49.0417L112.375 46.9219H94.0471V73.1258H87.4112V40.2873H115.124L121.13 46.2937Z"/>
-<path d="M25.7292 19.5C26.7243 19.5 27.7099 19.6962 28.6306 20.0766C29.55 20.4584 30.3875 21.0163 31.0916 21.7204C31.7958 22.4245 32.3535 23.2606 32.7354 24.1801C33.1158 25.1007 33.3119 26.0877 33.312 27.0828C33.312 28.0781 33.1159 29.0647 32.7354 29.9855C32.3536 30.9048 31.7956 31.7412 31.0916 32.4453C30.3874 33.1494 29.5501 33.7085 28.6306 34.0904C27.7099 34.4707 26.7242 34.6669 25.7292 34.6669C24.7339 34.6669 23.7459 34.4709 22.8251 34.0904C21.9058 33.7085 21.0708 33.1493 20.3667 32.4453C19.6627 31.7412 19.1048 30.9048 18.7229 29.9855C18.3424 29.0647 18.1464 28.0781 18.1464 27.0828C18.1464 26.0877 18.3425 25.1007 18.7229 24.1801C19.1048 23.2606 19.6626 22.4245 20.3667 21.7204C21.0707 21.0164 21.9059 20.4584 22.8251 20.0766C23.7459 19.6961 24.7339 19.5 25.7292 19.5Z"/>
-<path d="M65 19.5C67.0108 19.5 68.9406 20.2986 70.3624 21.7204C71.7842 23.1421 72.5827 25.0721 72.5828 27.0828C72.5828 29.0936 71.7841 31.0234 70.3624 32.4453C68.9406 33.8671 67.0109 34.6669 65 34.6669C62.9891 34.6669 61.0594 33.8671 59.6376 32.4453C58.2158 31.0234 57.4172 29.0936 57.4172 27.0828C57.4173 25.0721 58.2158 23.1421 59.6376 21.7204C61.0594 20.2987 62.9892 19.5 65 19.5Z"/>
-<path d="M104.271 19.5C105.266 19.5 106.252 19.6962 107.172 20.0766C108.092 20.4584 108.929 21.0163 109.633 21.7204C110.337 22.4245 110.895 23.2606 111.277 24.1801C111.658 25.1007 111.854 26.0877 111.854 27.0828C111.854 28.0781 111.658 29.0647 111.277 29.9855C110.895 30.9048 110.337 31.7412 109.633 32.4453C108.929 33.1494 108.092 33.7085 107.172 34.0904C106.252 34.4707 105.266 34.6669 104.271 34.6669C103.276 34.6669 102.288 34.4709 101.367 34.0904C100.447 33.7085 99.6125 33.1493 98.9084 32.4453C98.2044 31.7412 97.6464 30.9048 97.2646 29.9855C96.8841 29.0647 96.688 28.0781 96.688 27.0828C96.6881 26.0877 96.8842 25.1007 97.2646 24.1801C97.6465 23.2606 98.2042 22.4245 98.9084 21.7204C99.6124 21.0164 100.448 20.4584 101.367 20.0766C102.288 19.6961 103.276 19.5 104.271 19.5Z"/>
-</svg><svg viewBox="-3.8500000000000005 -3.8500000000000005 117.7 117.7" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4.09" stroke-linejoin="round" stroke-linecap="butt">
-<path d="M79.6309 9.39862L84.0183 13.7848V34.8655H97.934L103.125 40.0565V73.381L97.934 78.572L83.3018 78.764L81.63 94.1595L74.5282 101.261H30.6951L29.8914 100.456L24.3982 94.9632L23.5934 94.1595L25.9817 78.572H12.0661L6.875 73.381V40.0565L12.0661 34.8655H25.9817V13.7848L31.1728 8.59375H78.8272L79.6309 9.39862ZM36.5537 65.4362L32.669 69.3208L29.0865 91.8834L32.9712 95.7681H72.2522L76.1368 91.8834L78.5251 69.3208L74.6405 65.4362H36.5537ZM59.7767 89.3196H39.4758L40.67 83.8264H60.9708L59.7767 89.3196ZM68.1359 78.572H39.4758L40.67 73.0789H69.33L68.1359 78.572ZM14.3421 40.3586L12.3682 42.3326V71.1049L14.3421 73.0789H25.9817L27.1759 67.0447L27.9807 66.241L33.4739 60.7479L34.2776 59.943H76.9166L77.7203 60.7479L84.496 67.1727L84.0183 73.0789H95.6579L97.6318 71.1049V42.3326L95.6579 40.3586H14.3421ZM89.0338 50.7479C89.0338 52.397 87.6975 53.7333 86.0484 53.7333C84.3992 53.7333 83.063 52.397 83.063 50.7479C83.063 49.0988 84.3992 47.7625 86.0484 47.7625C87.6975 47.7625 89.0338 49.0988 89.0338 50.7479ZM33.4488 14.0869L31.4749 16.0609V34.8655H78.5251V16.0609L76.5512 14.0869H33.4488Z" fill-rule="evenodd" clip-rule="evenodd"/>
-</svg></span></a>
-<a href="b/"><b>Type B</b><span>From the edges. Sharp lines and rounds</span><span class="wf" role="img" aria-label="Type B: three app icons and three pictograms, drawn in outline"><svg viewBox="-3.9200000000000004 -3.9200000000000004 119.84 119.84" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4.16" stroke-linejoin="round" stroke-linecap="butt"><rect width="112" height="112" rx="26"/><circle cx="54" cy="37" r="9"/><path d="M35 50H58A15 15 0 0 1 73 65V84H46L35 73V50Z"/><path d="M55 62H62A5 5 0 0 1 67 67V75H55V62Z"/><defs></defs></svg><svg viewBox="-3.9200000000000004 -3.9200000000000004 119.84 119.84" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4.16" stroke-linejoin="round" stroke-linecap="butt"><rect width="112" height="112" rx="26"/><path d="M32 34H65A13 13 0 0 1 78 47V82H44L32 70V34Z"/><path d="M32 34H65A13 13 0 0 1 78 47H32Z"/><path d="M32 58H78V59.5H32Z"/><path d="M32 69.5H78V71.0H32Z"/><path d="M47 47H48.5V82H47Z"/><path d="M62 47H63.5V82H62Z"/><path d="M63.5 59.5H78.0V69.5H63.5Z"/><defs></defs></svg><svg viewBox="-3.9200000000000004 -3.9200000000000004 119.84 119.84" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4.16" stroke-linejoin="round" stroke-linecap="butt"><rect width="112" height="112" rx="26"/><path d="M33 32H56A13 13 0 0 1 69 45V82H44L33 71V32Z"/><path d="M40 45H58V49.5H40Z"/><path d="M40 54H53V58.5H40Z"/><path d="M56 62H70A8 8 0 0 1 78 70V84H62L56 78V62Z"/><path d="M62 73.5L66.2 77.7L73 69.6"/><defs></defs></svg><i></i><svg viewBox="-3 -3 102 102" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3.33" stroke-linejoin="round"><path d="M38 23H51A7 7 0 0 1 58 30V54H38Z"/><path d="M43 54V90" stroke-width="8.33" stroke-linecap="butt"/><path d="M43 54V90" stroke="#0b0b0c" stroke-width="1.67" stroke-linecap="butt"/><path d="M53 54V90" stroke-width="8.33" stroke-linecap="butt"/><path d="M53 54V90" stroke="#0b0b0c" stroke-width="1.67" stroke-linecap="butt"/><circle cx="48" cy="12.5" r="5.5"/></svg><svg viewBox="-3 -3 102 102" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3.33" stroke-linejoin="round"><path d="M48 85.5H12.5V12.5H76.5A7 7 0 0 1 83.5 19.5V85.5Z" stroke-width="8.33" stroke-linecap="butt"/><path d="M48 85.5H12.5V12.5H76.5A7 7 0 0 1 83.5 19.5V85.5Z" stroke="#0b0b0c" stroke-width="1.67" stroke-linecap="butt"/><path d="M25 42H36A7 7 0 0 1 43 49V58H25Z"/><path d="M53 42H64A7 7 0 0 1 71 49V58H53Z"/><path d="M20 58H71A5 5 0 0 1 76 63V68H20Z"/><path d="M24 68H33V83H24Z"/><path d="M63 68H72V83H63Z"/><circle cx="34" cy="31" r="6.5"/><circle cx="62" cy="31" r="6.5"/></svg><svg viewBox="-3 -3 102 102" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3.33" stroke-linejoin="round"><path d="M30.5 40V25.5H65.5V40" stroke-width="8.33" stroke-linecap="butt"/><path d="M30.5 40V25.5H65.5V40" stroke="#0b0b0c" stroke-width="1.67" stroke-linecap="butt"/><path d="M12 40H77A7 7 0 0 1 84 47V68H12Z"/><path d="M28.5 66V79.5H67.5V66" stroke-width="8.33" stroke-linecap="butt"/><path d="M28.5 66V79.5H67.5V66" stroke="#0b0b0c" stroke-width="1.67" stroke-linecap="butt"/><circle cx="75.3" cy="48.6" r="2.7"/></svg></span></a>
+<a href="a/"><img src="a/precision.png" alt="Type A precision drawing of the My HR icon: a 112 tile with its symbol cut at 17.4 degrees"><b>Type A</b><span>From the signature angle. One cut at 17.4°</span></a>
+<a href="b/"><img src="b/precision.png" alt="Type B precision drawing of the My HR icon: a dark 112 tile with a cut corner, a rounded corner and a red part"><b>Type B</b><span>From the edges. Sharp lines and rounds</span></a>
 </nav>
-</main>
 </body>
 </html>
