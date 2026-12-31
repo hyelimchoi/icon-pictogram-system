@@ -621,6 +621,12 @@ img.fz-news { display: block; width: 100%; aspect-ratio: 3.58; object-fit: cover
 .fd-tg { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(42, 43, 57, .08); } .fd-tg button { all: unset; cursor: pointer; padding: 6px 16px; border-radius: 999px; font-size: 13px; color: #6f7080; transition: background 0.12s ease, color 0.12s ease; }
 .fd-tg button.on { background: #fff; color: #1d1e25; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); } .fd-tg button:focus-visible { outline: 2px solid #2f66f2; outline-offset: 2px; }
 .fdw.light { animation: none; opacity: 0; pointer-events: none; transition: opacity 0.18s ease; } .fd.is-light .fdw.light { opacity: 1; pointer-events: auto; }
+.render.lit { background: #000; overflow: hidden; } .render.lit img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 64% 50%; display: block; }
+.lit-shade { position: absolute; inset: 0; background: linear-gradient(105deg, rgba(0, 0, 0, .62), rgba(0, 0, 0, 0) 52%); pointer-events: none; }
+.lit-dim { filter: brightness(.3) contrast(1.1); }
+.js .lit-dim { opacity: 0; transform: scale(1.07); transition: opacity 0.84s ease 0.12s, transform 2.76s cubic-bezier(.16, .8, .24, 1) 0.12s; } .js .in .lit-dim { opacity: 1; transform: none; }
+.js .lit-on { clip-path: circle(0% at 61.5% 63%); transform: scale(1.07); transition: clip-path 1.68s cubic-bezier(.3, 0, .15, 1) 0.9s, transform 2.76s cubic-bezier(.16, .8, .24, 1) 0.12s; } .js .in .lit-on { clip-path: circle(150% at 61.5% 63%); transform: none; }
+canvas.rays { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; mix-blend-mode: screen; }
 </style>
 </head>
 <body class="tb" data-tone="dark">
@@ -897,6 +903,171 @@ img.fz-news { display: block; width: 100%; aspect-ratio: 3.58; object-fit: cover
       Array.prototype.forEach.call(bs, function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     }); });
   });
+
+  /* front light: light rays from the headlamp. Shader adapted from the SideRays component of React Bits (reactbits.dev). */
+  (function () {
+    var cv = document.querySelector('canvas.rays'); if (!cv) return;
+    var host = cv.closest('.page'), box = cv.parentNode, gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
+    if (!gl) return;
+    var VS = '#version 300 es\nconst vec2 corners[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));\nvoid main() { gl_Position = vec4(corners[gl_VertexID], 0.0, 1.0); }';
+    var FS = `#version 300 es
+precision highp float;
+uniform vec2 uResolution;
+uniform float uTime;
+uniform vec3 uColorA;
+uniform vec3 uColorB;
+uniform float uBlend;
+uniform float uIntensity;
+uniform float uSpread;
+uniform float uDensity;
+uniform float uSharpness;
+uniform float uFalloff;
+uniform float uGlow;
+uniform float uSaturation;
+uniform float uDust;
+uniform float uOpacity;
+uniform float uReveal;
+uniform float uLight;
+uniform vec3 uFrame;
+uniform float uAim;
+uniform vec3 uFocus;
+uniform float uSway;
+uniform vec2 uSource;
+uniform float uHeading;
+out vec4 fragColor;
+
+float hash(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = p - i;
+  vec2 w = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  float a = hash(i);
+  float b = hash(i + vec2(1.0, 0.0));
+  float c = hash(i + vec2(0.0, 1.0));
+  float d = hash(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, w.x), mix(c, d, w.x), w.y);
+}
+
+float shafts(float u, float t, float seed, float aa) {
+  float sway = (0.4 * sin(t * 0.31 + seed) + 0.24 * sin(t * 0.17 + seed * 2.3)) * uSway;
+  float n = 0.7 * noise(vec2(u + sway + seed, t * 0.3)) + 0.3 * noise(vec2(u * 2.4 + sway * 1.5 + seed * 1.7, t * 0.45 + 3.0));
+  float width = mix(0.5, 0.1, uSharpness);
+  float s = mix(smoothstep(0.5 - width, 0.5 + width, n), 0.5, aa);
+  return mix(0.05, 1.0, s);
+}
+
+float motes(vec2 p, float cell, float t, float seed) {
+  p += vec2(t * 0.021, -t * 0.013) + seed * 7.31;
+  vec2 grid = p / cell;
+  vec2 id = floor(grid);
+  vec2 f = grid - id;
+  float h = hash(id + seed);
+  if (h > 0.5) return 0.0;
+  vec2 center = 0.25 + 0.5 * vec2(hash(id + 1.7 + seed), hash(id + 3.1 + seed));
+  center += 0.1 * vec2(sin(t * 0.7 + h * 31.0), cos(t * 0.6 + h * 23.0));
+  float size = mix(0.035, 0.09, hash(id + 5.3 + seed));
+  float edge = length(fwidth(grid)) * 0.7;
+  float twinkle = 0.55 + 0.45 * sin(t * 1.9 + h * 41.0);
+  return (1.0 - smoothstep(size - edge, size + edge, length(f - center))) * twinkle;
+}
+
+void main() {
+  float aspect = uResolution.x / uResolution.y;
+  vec2 q = (gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y;
+  if (uFrame.x > 0.5) q.x = -q.x;
+  if (uFrame.y > 0.5) q.y = -q.y;
+  vec2 source = uSource;
+  float heading = uHeading + uAim + 0.035 * sin(uTime * 0.21) * uSway;
+  vec2 v = q - source;
+  float r = length(v);
+  float angle = mod(atan(v.y, v.x) - heading + 3.14159265, 6.28318531) - 3.14159265;
+  float t = uTime;
+  float u = angle * uDensity;
+  float aa = smoothstep(0.12, 0.45, fwidth(u));
+  float offset = uSpread * 0.22;
+  float fanA = exp(-pow((angle + offset) / uSpread, 2.0) * 1.4);
+  float fanB = exp(-pow((angle - offset) / (uSpread * 1.15), 2.0) * 1.4);
+  float focus = 1.0 + uFocus.z * exp(-pow((angle - uFocus.x) / uFocus.y, 2.0));
+  float lightA = fanA * shafts(u, t, 0.0, aa) * focus;
+  float lightB = fanB * shafts(u * 0.83, t * 0.6, 17.0, aa) * focus;
+  float reach = 1.0 / (1.0 + pow(r / 0.4, uFalloff));
+  vec3 glowColor = mix(uColorA, uColorB, uBlend);
+  vec3 light = (uColorA * lightA * (1.0 - uBlend) + uColorB * lightB * uBlend) * 2.0 * reach;
+  light += glowColor * uGlow * exp(-pow(r / 0.4, 2.0));
+  if (uDust > 0.0) {
+    float sparkle = motes(q, 0.06, t, 0.0) + 0.7 * motes(q, 0.038, t * 0.8, 9.0);
+    light += mix(glowColor, vec3(1.0), 0.6) * sparkle * (lightA + lightB) * reach * uDust * 2.5;
+  }
+  light *= uIntensity * (1.0 - smoothstep(uReveal * 2.6 - 0.45, uReveal * 2.6, r)) * smoothstep(0.0, 0.35, uReveal);
+  float gray = dot(light, vec3(0.2126, 0.7152, 0.0722));
+  light = max(mix(vec3(gray), light, uSaturation), 0.0);
+  float peak = max(light.r, max(light.g, light.b));
+  float grain = (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;
+  if (uLight > 0.5) {
+    vec3 ink = pow(light / max(peak, 1e-4), vec3(2.0)) * 0.75;
+    float alpha = clamp(pow(1.0 - exp(-peak * 2.6), 2.5) * 0.9 * uOpacity + grain, 0.0, 1.0);
+    fragColor = vec4(pow(ink, vec3(1.0 / 2.2)) * alpha, alpha);
+    return;
+  }
+  float mapped = 1.0 - exp(-peak);
+  vec3 tone = light * (mapped / max(peak, 1e-4));
+  tone = mix(tone, vec3(mapped), smoothstep(0.7, 1.0, mapped) * 0.55);
+  vec3 shown = clamp(tone * uOpacity, 0.0, 1.0);
+  float alpha = max(shown.r, max(shown.g, shown.b));
+  vec3 color = clamp(shown * alpha + grain, 0.0, 1.0);
+  fragColor = vec4(min(color, vec3(alpha)), alpha);
+}`;
+    function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; }
+    var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS); if (!v || !f) return;
+    var pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    var U = {}, n = gl.getProgramParameter(pr, gl.ACTIVE_UNIFORMS); for (var k = 0; k < n; k++) { var inf = gl.getActiveUniform(pr, k); U[inf.name] = gl.getUniformLocation(pr, inf.name); }
+    var vao = gl.createVertexArray(), reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var IW = 1920, IH = 1080, LX = 0.612, LY = 0.632, PX = 0.64, HEAD = 3.02, SPREAD = 1.7 * 0.225, INFL = 0.5;
+    var W = 1, H = 1, src = [0, 0], time = Math.random() * 100, reveal = 0, startAt = 0, raf = 0, last = 0, on = false;
+    var ptr = { x: 0, y: 0, inside: false }, aim = { v: 0, vel: 0 }, foc = { a: 0, s: 0 };
+    function cl(x, a, b) { return Math.min(b, Math.max(a, x)); }
+    function wrap(a) { var T = Math.PI * 2; return ((((a + Math.PI) % T) + T) % T) - Math.PI; }
+    function size() {
+      var r = box.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height);
+      var ratio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2.4e6 / (W * H)));
+      cv.width = Math.round(W * ratio); cv.height = Math.round(H * ratio);
+      var s = Math.max(W / IW, H / IH), lx = (W - IW * s) * PX + LX * IW * s, ly = (H - IH * s) * 0.5 + LY * IH * s;
+      src = [(lx - W / 2) / H, (H / 2 - ly) / H];
+    }
+    function frame(now) {
+      raf = 0; if (!on) return;
+      var dt = cl((now - last) / 1000 || 0, 0, 0.05); last = now; time += dt * (reduced ? 0.3 : 1);
+      if (now >= startAt && reveal < 1) reveal = Math.min(1, reveal + dt / 1.5);
+      var track = ptr.inside && !reduced, pa = 0;
+      if (track) pa = wrap(Math.atan2((H / 2 - ptr.y) / H - src[1], (ptr.x - W / 2) / H - src[0]) - HEAD);
+      var target = track ? cl(pa, -SPREAD, SPREAD) * INFL : 0, ease = 1 - Math.exp(-dt * 6);
+      if (track) foc.a += (cl(pa - aim.v, -SPREAD * 1.5, SPREAD * 1.5) - foc.a) * ease;
+      foc.s += ((track ? INFL : 0) - foc.s) * ease;
+      aim.vel += ((target - aim.v) * 18 - aim.vel * 2 * Math.sqrt(18)) * dt; aim.v += aim.vel * dt;
+      gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(pr); gl.bindVertexArray(vao);
+      gl.uniform2f(U.uResolution, cv.width, cv.height); gl.uniform1f(U.uTime, time);
+      gl.uniform3f(U.uColorA, 1, 1, 1); gl.uniform3f(U.uColorB, 0.84, 0.9, 1); gl.uniform1f(U.uBlend, 0.55);
+      gl.uniform1f(U.uIntensity, 1.5 * 0.75); gl.uniform1f(U.uSpread, SPREAD); gl.uniform1f(U.uDensity, 7); gl.uniform1f(U.uSharpness, 0.55);
+      gl.uniform1f(U.uFalloff, 1.25); gl.uniform1f(U.uGlow, 0.5 * 1.2); gl.uniform1f(U.uSaturation, 0); gl.uniform1f(U.uDust, 0.35); gl.uniform1f(U.uOpacity, 1);
+      gl.uniform1f(U.uReveal, 1 - Math.pow(1 - reveal, 3)); gl.uniform1f(U.uLight, 0); gl.uniform3f(U.uFrame, 0, 0, 0);
+      gl.uniform1f(U.uAim, aim.v); gl.uniform3f(U.uFocus, foc.a, Math.max(0.06, SPREAD * 0.25), foc.s * 1.4); gl.uniform1f(U.uSway, reduced ? 0 : 1);
+      gl.uniform2f(U.uSource, src[0], src[1]); gl.uniform1f(U.uHeading, HEAD);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (!reduced || reveal < 1) raf = requestAnimationFrame(frame);
+    }
+    function start() { if (on) return; on = true; size(); reveal = reduced ? 1 : 0; last = performance.now(); startAt = last + 900; if (!raf) raf = requestAnimationFrame(frame); }
+    function stop() { on = false; cancelAnimationFrame(raf); raf = 0; gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
+    window.addEventListener('pointermove', function (e) { var r = box.getBoundingClientRect(); ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; ptr.inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', function () { ptr.inside = false; });
+    window.addEventListener('resize', function () { if (on) size(); });
+    new MutationObserver(function () { if (host.classList.contains('in')) start(); else stop(); }).observe(host, { attributes: true, attributeFilter: ['class'] });
+    if (host.classList.contains('in')) start();
+  })();
 })();
 </script>
 </body>
