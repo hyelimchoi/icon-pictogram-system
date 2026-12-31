@@ -627,6 +627,9 @@ img.fz-news { display: block; width: 100%; aspect-ratio: 3.58; object-fit: cover
 .js .lit-dim { opacity: 0; transform: scale(1.07); transition: opacity 0.84s ease 0.12s, transform 2.76s cubic-bezier(.16, .8, .24, 1) 0.12s; } .js .in .lit-dim { opacity: 1; transform: none; }
 .js .lit-on { clip-path: circle(0% at 61.5% 63%); transform: scale(1.07); transition: clip-path 1.68s cubic-bezier(.3, 0, .15, 1) 0.9s, transform 2.76s cubic-bezier(.16, .8, .24, 1) 0.12s; } .js .in .lit-on { clip-path: circle(150% at 61.5% 63%); transform: none; }
 canvas.rays { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; mix-blend-mode: screen; }
+.lit-dim { filter: none; }
+.js .lit-on { clip-path: none; opacity: 0; transition: opacity 0.54s ease 0.9s, transform 2.76s cubic-bezier(.16, .8, .24, 1) 0.12s; } .js .in .lit-on { clip-path: none; opacity: 1; }
+.lit-shade { background: linear-gradient(105deg, rgba(0, 0, 0, .45), rgba(0, 0, 0, 0) 45%); }
 </style>
 </head>
 <body class="tb" data-tone="dark">
@@ -1052,8 +1055,8 @@ void main() {
       gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(pr); gl.bindVertexArray(vao);
       gl.uniform2f(U.uResolution, cv.width, cv.height); gl.uniform1f(U.uTime, time);
       gl.uniform3f(U.uColorA, 1, 1, 1); gl.uniform3f(U.uColorB, 0.84, 0.9, 1); gl.uniform1f(U.uBlend, 0.55);
-      gl.uniform1f(U.uIntensity, 1.5 * 0.75); gl.uniform1f(U.uSpread, SPREAD); gl.uniform1f(U.uDensity, 7); gl.uniform1f(U.uSharpness, 0.55);
-      gl.uniform1f(U.uFalloff, 1.25); gl.uniform1f(U.uGlow, 0.5 * 1.2); gl.uniform1f(U.uSaturation, 0); gl.uniform1f(U.uDust, 0.35); gl.uniform1f(U.uOpacity, 1);
+      gl.uniform1f(U.uIntensity, 2 * 0.75); gl.uniform1f(U.uSpread, SPREAD); gl.uniform1f(U.uDensity, 7); gl.uniform1f(U.uSharpness, 0.55);
+      gl.uniform1f(U.uFalloff, 1.25); gl.uniform1f(U.uGlow, 0.5 * 1.2); gl.uniform1f(U.uSaturation, 0); gl.uniform1f(U.uDust, 0); gl.uniform1f(U.uOpacity, 1);
       gl.uniform1f(U.uReveal, 1 - Math.pow(1 - reveal, 3)); gl.uniform1f(U.uLight, 0); gl.uniform3f(U.uFrame, 0, 0, 0);
       gl.uniform1f(U.uAim, aim.v); gl.uniform3f(U.uFocus, foc.a, Math.max(0.06, SPREAD * 0.25), foc.s * 1.4); gl.uniform1f(U.uSway, reduced ? 0 : 1);
       gl.uniform2f(U.uSource, src[0], src[1]); gl.uniform1f(U.uHeading, HEAD);
